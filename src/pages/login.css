@@ -1,0 +1,102 @@
+/* Sayfa ortalama ve koyu tema arka plan */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1b1b1b, #0d0d0d);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Login kutusu */
+.login-box {
+  background: rgba(30, 30, 30, 0.9);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  backdrop-filter: blur(5px);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  width: 100%;
+  max-width: 400px; /* kutunun genişliğini sınırladık */
+}
+
+/* Hover'da kutunun parlaması */
+.login-box:hover {
+  box-shadow: 0 0 15px #a200ff, 0 0 30px rgba(74, 144, 226, 0.5);
+  transform: translateY(-4px);
+}
+
+.login-box h2 {
+  color: white;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Input alanları */
+.login-input {
+  width: 80%;
+  max-width: 300px;
+  padding: 12px;
+  margin: 10px auto;
+  display: block;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #2a2a2a;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Input hover/focus efekti */
+.login-input:hover,
+.login-input:focus {
+  border-color: #8c4ae2;
+  box-shadow: 0 0 8px #8c4ae2;
+  background: #1f1f1f;
+}
+
+/* Buton */
+.login-button {
+  width: 25%;
+  max-width: 300px;
+  margin: 14px auto 0 auto;
+  display: block;
+  padding: 12px;
+  background: linear-gradient(135deg, #8c4ae2, #8c4ae2);
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Buton hover efekti */
+.login-button:hover {
+  background: linear-gradient(135deg, #8c4ae2, #8c4ae2);
+  box-shadow: 0 0 12px #8c4ae2, 0 0 20px rgba(64, 122, 189, 0.6);
+}
+
+/* Pop-up mesaj (sağ üst köşe) */
+.login-error-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(228, 24, 24, 0.9);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  z-index: 9999;
+  animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+
+
+
+
+
