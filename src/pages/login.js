@@ -6,6 +6,7 @@ import "../components/navbar.css";
 
 
 
+
 // export bir dosyayı dışa açmaya yarar. export ile dışa açılır import ile istenilen dosyada kullanılabilir.
 export default function Login( props ) { // {setToken} şeklinde parametre vermek yerine props kullanıp props.setToken() ile de aynı işlemi yapabiliriz çünkü aslında {setToken}, props.setToken() yazmayıp işi kısaltmak için yapılmış bir tanımlama.
    
@@ -19,7 +20,6 @@ export default function Login( props ) { // {setToken} şeklinde parametre verme
   const handleLogin = async () => {
     try {
       const data = await jwtLogin(username, password);
-
       //token'ı local storage da tutmamızın sebebi sayfa yenilensede veya tarayıcı kapatılıp açılsa bile token bilgisinin kaybolmamasını sağlamak.
       localStorage.setItem("token", data.accessToken); // gelen json içerisinde accessToken adında bir prop olduğunu söylüyoruz js te tip güvenliği olmadığı için compiletime da hata vermiyor. Gerçekten yoksa undefined dönüyor.
       props.setToken(data.accessToken); // bununla App.jsin token stateini değiştirmiş oluyoruz ve buradaki state değişince React otomatik olarak App.js Componentini render eder(çalıştırır).

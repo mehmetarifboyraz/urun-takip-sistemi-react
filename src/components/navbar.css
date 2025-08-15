@@ -1,12 +1,19 @@
+/* NAVBAR */
 .navbar {
+  position: fixed;
+  top: 0;
+  width: 97%; /* Sidebar hariç kalan genişlik */
+  height: 80px;
+  background-color: #1b1b1b;
+  color: #f5f5f5;
+  font-family: 'Segoe UI', sans-serif;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0px 24px;
-  height: 80px;
-  background-color: #1b1b1b; /* Login temasıyla uyumlu koyu tema */
-  color: #f5f5f5;
-  font-family: 'Segoe UI', sans-serif;
+  padding: 0 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
 }
 
 .navbar-logo {
@@ -17,6 +24,15 @@
 }
 
 .logo-animated {
+  height: 30px;
+
+  width: 40px;
+  max-height: 100%;
+  width: auto;
+  
+}
+
+.logo-anasayfa {
   height: 80px;
   width: 40px;
   max-height: 100%;
@@ -43,4 +59,21 @@
 
 .navbar-links li:hover {
   color: #ffcc00;
+}
+
+
+/* Çıkış butonu */
+.logout-button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #8c4ae2, #8c4ae2);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  box-shadow: 0 0 12px #8c4ae2, 0 0 20px rgba(64, 122, 189, 0.6);
 }
