@@ -1,20 +1,34 @@
 import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/login";
 import ProductList from "./pages/ProductList";
 
 function App() {
-  const [token, setToken] = useState(localStorage.getItem("token") || ""); // useState kullanılmasının sebebi, token React state içerisinde tutulur ve sayfayı yenilemeye gerek kalmadan ilgili yerlerin güncellenmesini sağlar. 
+  const [token, setToken] = useState(localStorage.getItem("token") || "");
 
-  function handleLogout () {
+  function handleLogout() {
     localStorage.removeItem("token");
-    setToken(""); // react state null'lanıyor (token değeri siliniyor) ve App.js tekrardan çalışıyor böylece tekarardan login ekranına dönüyoruz.
-  };
-
-  if (!token) { 
-    return <Login setToken={setToken} />; // token yoksa login sayfasını başlatır. setToken burada prop olarak Logine gidiyor ve setToken'i değiştirme imkanımız oluyor.
+    setToken("");
   }
 
-  return <ProductList token={token} handleLogout={handleLogout} />; // token varsa ProductList sayfasını açar.
+  if (!token) {
+    return <Login setToken={setToken} />;
+  }
+
+  return (
+    <Router>
+      <Routes>
+        {/* Token varsa ProductList sayfasına yönlendir */}
+        <Route
+          path="/urun-listesi"
+          element={<ProductList token={token} handleLogout={handleLogout} />}
+        />
+
+        {/* Ana sayfa olarak / de /urun-listesi yönlendirebilir */}
+        <Route path="/" element={<Navigate to="/urun-listesi" />} />
+      </Routes>
+    </Router>
+  );
 }
 
 export default App;

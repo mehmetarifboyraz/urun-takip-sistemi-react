@@ -3,8 +3,9 @@
   display: flex;
   font-family: 'Segoe UI', sans-serif;
   background: radial-gradient(circle at center, #1b1b1b, #0d0d0d);
-  height: 100vh;
+  min-height: 100vh; /* viewport yüksekliği kadar */
   color: white;
+
   
 }
 
@@ -13,6 +14,7 @@
   margin-left: 220px; /* Sidebar genişliği kadar boşluk */
   padding: 80px;
   flex: 1;
+  min-height: calc(100vh - 80px); /* padding/top margin farkını azaltmak için */
   
 }
 
@@ -23,12 +25,107 @@
   padding: 0;
 }
 
-.product-list li {
+.product-list li{
   background: rgba(30,30,30,0.8);
   padding: 12px;
   margin-bottom: 12px;
   border-radius: 8px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  
+} 
+.product-list li:hover {
+  background: rgba(30,30,30,0.8);
+  box-shadow: 0 0 12px #8c4ae2, 0 0 20px rgba(64, 122, 189, 0.6);
+  cursor: pointer;
 }
 
+.product-image {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 8px; /* isteğe bağlı köşeleri yuvarlatır */
+}
+
+
+
+
+
+
+.product-list-container {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', sans-serif;
+  margin-top: 20px;
+}
+
+.product-list-header,
+.product-list-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; /* 6 eşit sütun */
+  padding: 10px 0;
+  align-items: center;
+}
+
+.product-list-header {
+  font-weight: bold;
+  border-bottom: 2px solid rgba(255,255,255,0.2); /* temaya uygun çizgi */
+  color: #f5f5f5;
+}
+
+.product-list-row {
+  border-bottom: 1px solid rgba(255,255,255,0.1); /* her satırı ayıran hafif çizgi */
+}
+
+.product-list-row:hover {
+  background-color: rgba(255,255,255,0.05); /* hover efekti */
+}
+
+.product-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.logout-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #8c4ae2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.logout-button:hover {
+  background-color: #6b38c2;
+}
+
+
+/*Arama çubuğu*/
+.product-search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background-color: rgba(30,30,30,0.8);
+  color: #f5f5f5;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+  margin-left: auto;
+  display: block;
+}
+
+.product-search::placeholder {
+  color: rgba(245,245,245,0.5);
+}
+
+.product-search:focus {
+  border-color: #8c4ae2;
+  box-shadow: 0 0 5px rgba(140, 74, 226, 0.5);
+}
 

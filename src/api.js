@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://192.168.60.75:7110/api/Products";
+const API_URL = "http://192.168.60.77:7110/api/Products";
 
 // Kullanıcı giriş yapar ve JWT token alır
 export async function jwtLogin(username, password) {
@@ -10,7 +10,7 @@ export async function jwtLogin(username, password) {
       { username, password }, // Body
       { headers: { "Content-Type": "application/json" } }
     );
-
+    
     // Status kodu 200 değilse hata fırlat
     if (response.status !== 200) {
       throw new Error(response.headers);
@@ -18,6 +18,7 @@ export async function jwtLogin(username, password) {
 
     return response.data; // Axios'ta data zaten parse edilmiş geliyor.
   } catch (error) {
+    
     throw new Error(error.response?.data || "Giriş başarısız");
   }
 }

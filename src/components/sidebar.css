@@ -1,7 +1,8 @@
 .sidebar {
   width: 220px;
-  height: 81vh;
-  background: #2a2a2a;
+  
+  background: rgba(20, 20, 20, 0.8); /* siyah, %80 opaklık */
+  backdrop-filter: blur(6px); /* cam efekti gibi hoş durur */
   color: white;
   padding: 20px;
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
@@ -10,10 +11,12 @@
   top: 85px;
   font-family: 'Segoe UI', sans-serif;
   border-radius: 12px;
-  bottom: 0;
+  box-sizing: border-box;
+  bottom: 10px;
+  left: 5px;
 }
 
-.sidebar h2 {
+.sidebar h1{
   margin-bottom: 20px;
   color: #8c4ae2;
 }
@@ -26,9 +29,24 @@
 .sidebar li {
   margin: 15px 0;
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
+  padding: 8px 12px; /* kutunun içinde boşluk */
+  border: 2px solid transparent; /* başlangıçta görünmez */
+  border-radius: 8px; /* yuvarlatılmış köşe */
+  text-align: center;
+  font-size: large;
+  font-weight: bold;
 }
 
 .sidebar li:hover {
   color: #8c4ae2;
+  border-color: rgba(255, 255, 0, 0.6); /* sarı çerçeve */
+  background: rgba(255, 255, 0, 0.1); /* hafif sarı arkaplan */
+}
+
+
+.sidebar:hover { 
+  background: rgba(30,30,30,0.8);
+  box-shadow: 0 0 12px #8c4ae2, 0 0 20px rgba(64, 122, 189, 0.6);
+  cursor: default;
 }
