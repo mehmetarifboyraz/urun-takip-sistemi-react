@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://192.168.60.77:7110/api/Products";
+const API_URL = "http://192.168.60.53:7110/api/Products";
 
 // Kullanıcı giriş yapar ve JWT token alır
 export async function jwtLogin(username, password) {

@@ -83,6 +83,8 @@ export default function ProductList({ token, handleLogout }) {
                     className="product-image"
                   />
                 </div>
+
+                <div><button>Düzenle</button></div>
               </div>
             ))}
           </div>
