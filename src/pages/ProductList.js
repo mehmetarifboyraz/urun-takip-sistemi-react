@@ -3,17 +3,25 @@ import { getJwtProducts } from "../api";
 import Sidebar from "../components/sidebar";
 import Navbar from "../components/navbar";
 import "./ProductList.css";
+import updateicon from "../assets/updateicon.png";
+import UpdateModal from "../modals/UpdateModal.js";
+import deleteicon from "../assets/deleteicon.png"
+import { JwtDelete } from "../api.js";
 
 export default function ProductList({ token, handleLogout }) {
   const [products, setProducts] = useState([]);
-  const [search, setSearch] = useState(""); // arama metni
+  const [search, setSearch] = useState("");
   const [filteredProducts, setFilteredProducts] = useState([]);
 
-  const fetchProducts = useCallback(async () => {
+  // Modal için state
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+   const fetchProducts = useCallback(async () => {
     try {
       const data = await getJwtProducts(token);
       setProducts(data);
-      setFilteredProducts(data); // başlangıçta tüm ürünler
+      setFilteredProducts(data);
     } catch (err) {
       alert(err.message);
     }
@@ -23,24 +31,61 @@ export default function ProductList({ token, handleLogout }) {
     fetchProducts();
   }, [fetchProducts]);
 
-  // Arama metni değiştiğinde filtrele
   useEffect(() => {
-  const filtered = products.filter((urun) => {
-    return (
-      urun.urunKodu.toString().toLowerCase().includes(search.toLowerCase()) ||
-      urun.urunAdiID.toString().toLowerCase().includes(search.toLowerCase()) ||
-      urun.sonTuketimTarihi.toString().toLowerCase().includes(search.toLowerCase()) ||
-      urun.kayitTarihi.toString().toLowerCase().includes(search.toLowerCase()) ||
-      urun.stokSayisi.toString().includes(search)
-    );
-  });
-  setFilteredProducts(filtered);
-}, [search, products]);
+    const filtered = products.filter((urun) => {
+      return (
+        urun.urunKodu.toString().toLowerCase().includes(search.toLowerCase()) ||
+        urun.urunAdiID.toString().toLowerCase().includes(search.toLowerCase()) ||
+        urun.sonTuketimTarihi.toString().toLowerCase().includes(search.toLowerCase()) ||
+        urun.kayitTarihi.toString().toLowerCase().includes(search.toLowerCase()) ||
+        urun.stokSayisi.toString().includes(search)
+      );
+    });
+    setFilteredProducts(filtered);
+  }, [search, products]);
 
+  // Modal açma
+  const openModal = (urun) => {
+    setSelectedProduct(urun);
+    setIsModalOpen(true);
+  };
+
+  // Modal kapama
+  const closeModal = () => {
+    setSelectedProduct(null);
+    setIsModalOpen(false);
+  };
+
+  // Form değişikliklerini yakala
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setSelectedProduct((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // Güncelleme kaydet
+  const handleSave = () => {
+    console.log("Güncellenen ürün:", selectedProduct);
+
+    setProducts((prev) =>
+      prev.map((urun) =>
+        urun.urunID === selectedProduct.urunID ? selectedProduct : urun
+      )
+    );
+    setFilteredProducts((prev) =>
+      prev.map((urun) =>
+        urun.urunID === selectedProduct.urunID ? selectedProduct : urun
+      )
+    );
+
+    closeModal();
+  };
 
   return (
     <>
-      <Navbar handleLogout={handleLogout} />
+      <Navbar/>
 
       <div className="product-page">
         <Sidebar />
@@ -48,7 +93,6 @@ export default function ProductList({ token, handleLogout }) {
         <div className="product-container">
           <h1>Ürün Listesi</h1>
 
-          {/* Arama çubuğu */}
           <input
             type="text"
             placeholder="Ürün ara..."
@@ -58,7 +102,6 @@ export default function ProductList({ token, handleLogout }) {
           />
 
           <div className="product-list-container">
-            {/* Başlık satırı */}
             <div className="product-list-header">
               <div>Stok Sayısı</div>
               <div>STT</div>
@@ -68,7 +111,6 @@ export default function ProductList({ token, handleLogout }) {
               <div>Resim</div>
             </div>
 
-            {/* Veri satırları */}
             {filteredProducts.map((urun) => (
               <div key={urun.urunID} className="product-list-row">
                 <div>{urun.stokSayisi}</div>
@@ -83,8 +125,21 @@ export default function ProductList({ token, handleLogout }) {
                     className="product-image"
                   />
                 </div>
-
-                <div><button>Düzenle</button></div>
+                <div>
+                  <img
+                    className="update-icon color-shift"
+                    src={updateicon}
+                    alt="düzenle icon"
+                    onClick={() => openModal(urun)}
+                  />
+                
+                  <img
+                    className="update-icon color-shift"
+                    src={deleteicon}
+                    alt="düzenle icon"
+                    onClick={JwtDelete}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -94,6 +149,17 @@ export default function ProductList({ token, handleLogout }) {
           </button>
         </div>
       </div>
+
+      {/* Modal çağrısı */}
+      {isModalOpen && (
+        <UpdateModal
+          product={selectedProduct}
+          onClose={closeModal}
+          onSave={handleSave}
+          onChange={handleChange}
+          token = {token}
+        />
+      )}
     </>
   );
 }

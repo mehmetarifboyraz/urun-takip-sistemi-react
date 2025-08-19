@@ -86,7 +86,7 @@
   width: 50px;
   height: 50px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 .logout-button {
@@ -129,5 +129,18 @@
 .product-search:focus {
   border-color: #8c4ae2;
   box-shadow: 0 0 5px rgba(140, 74, 226, 0.5);
+}
+ 
+
+
+.update-icon {
+  width: 50px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.update-icon:hover.color-shift {
+  cursor: pointer;
+  transform: scale(1.2);
+  filter: brightness(1.2);
 }
 

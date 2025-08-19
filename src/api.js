@@ -39,3 +39,53 @@ export async function getJwtProducts(token) {
     throw new Error(error.response?.data || "Ürünler alınamadıııııı");
   }
 }
+
+//JWT ile Ürünler listesi kaydetme güncelleme.
+export async function JwtUpdateInsert(token, urun) {
+  try {
+    
+    console.log(token);
+    const response = await axios.post(
+      `${API_URL}/JwtUpdateInsert`, 
+      urun, // body kısmına gönderiyoruz
+      {
+        headers: { 
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+      }
+    );
+
+    if (response.status !== 200) {
+      throw new Error("Ürünler güncellenemedi");
+    }
+
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data || "Ürünler Güncellenemedii");
+  }
+}
+
+
+export async function JwtDelete(token, urun) {
+  try {
+    const response = await axios.post(
+      `${API_URL}/JwtDelete`,
+      urun, // body kısmına gönderiyoruz
+      {
+        headers: { 
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+      }
+    );
+
+    if (response.status !== 200) {
+      throw new Error("silinmedi ");
+    }
+
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data || "Ürünler alınamadıııııı");
+  }
+}
